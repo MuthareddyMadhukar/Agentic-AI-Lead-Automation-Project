@@ -1,0 +1,10 @@
+{
+  "channel": "website",
+  "event_id": "sample_web_001",
+  "name": "Varun Krishnan",
+  "email": "varun@nexgenretail.example",
+  "phone": "+91 98802 33445",
+  "company": "NexGen Retail",
+  "location": "Chennai",
+  "message": "Exploring a custom Shopify + ERP integration for our retail stores next month. Can you share how your discovery process works?"
+}

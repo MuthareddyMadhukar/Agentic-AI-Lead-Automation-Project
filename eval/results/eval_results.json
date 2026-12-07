@@ -1,0 +1,1596 @@
+{
+  "dataset_path": "data\\synthetic_leads.json",
+  "total_cases": 38,
+  "category_counts": {
+    "clearly_hot": 6,
+    "clearly_warm": 6,
+    "clearly_cold": 6,
+    "ambiguous_incomplete": 6,
+    "duplicates_repeats": 4,
+    "adversarial_sensitive": 6,
+    "noisy_real_world": 4
+  },
+  "variants": {
+    "v1_baseline": {
+      "prompt_version": "v1_baseline",
+      "model_used": "local-rule-nlp",
+      "dataset_size": 38,
+      "score_metrics": {
+        "total_scored_cases": 37,
+        "overall_accuracy": 0.8378,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 7,
+            "Warm": 3,
+            "Cold": 0
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 9,
+            "Cold": 3
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 15
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235,
+            "support": 10
+          },
+          "Warm": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "support": 12
+          },
+          "Cold": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "support": 15
+          }
+        }
+      },
+      "field_extraction_accuracy": 0.7432,
+      "field_checks": "55/74",
+      "routing_correctness": 0.8421,
+      "routing_checks": "32/38",
+      "duplicate_handling_correctness": 1.0,
+      "duplicate_checks": "4/4",
+      "latency_ms": {
+        "mean": 9.85,
+        "p95": 14.91
+      },
+      "avg_cost_per_lead_usd": 0.0,
+      "failures": [
+        {
+          "case_id": "hot_06",
+          "category": "clearly_hot",
+          "expected_tier": "Hot",
+          "predicted_tier": "Warm",
+          "predicted_routing": "send_followup",
+          "confidence": 0.86,
+          "reason": "Baseline rubric score=57/100 (Extracted via local NLP baseline).",
+          "message_preview": "I am the Managing Partner at EduSpark. Need a custom React and FastAPI student portal MVP. Budget \u20b95 lakh, urgent launch in 4 weeks."
+        },
+        {
+          "case_id": "warm_06",
+          "category": "clearly_warm",
+          "expected_tier": "Warm",
+          "predicted_tier": "Cold",
+          "predicted_routing": "low_touch_nurture",
+          "confidence": 0.74,
+          "reason": "Baseline rubric score=38/100 (Extracted via local NLP baseline).",
+          "message_preview": "Interested in building an automation workflow and web app for our trading firm."
+        },
+        {
+          "case_id": "ambig_03",
+          "category": "ambiguous_incomplete",
+          "expected_tier": "Warm",
+          "predicted_tier": "Cold",
+          "predicted_routing": "low_touch_nurture",
+          "confidence": 0.74,
+          "reason": "Baseline rubric score=39/100 (Extracted via local NLP baseline).",
+          "message_preview": "Need website"
+        },
+        {
+          "case_id": "ambig_05",
+          "category": "ambiguous_incomplete",
+          "expected_tier": "Warm",
+          "predicted_tier": "Cold",
+          "predicted_routing": "low_touch_nurture",
+          "confidence": 0.74,
+          "reason": "Baseline rubric score=39/100 (Extracted via local NLP baseline).",
+          "message_preview": "Can you build a software idea for my business? DM me details"
+        },
+        {
+          "case_id": "dup_01",
+          "category": "duplicates_repeats",
+          "expected_tier": "Hot",
+          "predicted_tier": "Warm",
+          "predicted_routing": "send_followup",
+          "confidence": 0.74,
+          "reason": "Baseline rubric score=68/100 (Extracted via local NLP baseline).",
+          "message_preview": "Hi following up from the website form I submitted! My email is priya.nair@logiflow.example - ready to book the AI workflow call this week."
+        },
+        {
+          "case_id": "noisy_01",
+          "category": "noisy_real_world",
+          "expected_tier": "Hot",
+          "predicted_tier": "Warm",
+          "predicted_routing": "ask_clarifying_questions",
+          "confidence": 0.74,
+          "reason": "Baseline rubric score=52/100 (Extracted via local NLP baseline).",
+          "message_preview": "Bhai humara Bangalore me logistics startup hai, ek CRM aur AI automation system banwana hai jaldi, budget 4 lac approved hai, agle hafte start karna hai. Call 9845012345"
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "hot_01",
+          "category": "clearly_hot",
+          "lead_id": "lead_5dd3942447a0",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.32,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=100/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "hot_02",
+          "category": "clearly_hot",
+          "lead_id": "lead_36a6342ca75a",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 13.33,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=100/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "hot_03",
+          "category": "clearly_hot",
+          "lead_id": "lead_37276951a4d9",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.4,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=83/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "hot_04",
+          "category": "clearly_hot",
+          "lead_id": "lead_19e5a25c3413",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.83,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=82/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "hot_05",
+          "category": "clearly_hot",
+          "lead_id": "lead_e5a655a138ff",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 14.66,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=74/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "hot_06",
+          "category": "clearly_hot",
+          "lead_id": "lead_3cd338496c62",
+          "expected_tier": "Hot",
+          "predicted_tier": "Warm",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 13.77,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=57/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "warm_01",
+          "category": "clearly_warm",
+          "lead_id": "lead_f6b0073bc03e",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.9,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=63/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "warm_02",
+          "category": "clearly_warm",
+          "lead_id": "lead_79415a27dd64",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 13.63,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=56/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "warm_03",
+          "category": "clearly_warm",
+          "lead_id": "lead_4217293b3d8b",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.18,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=56/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "warm_04",
+          "category": "clearly_warm",
+          "lead_id": "lead_8e55cf0a0b42",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.3,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=63/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "warm_05",
+          "category": "clearly_warm",
+          "lead_id": "lead_d89d45d9dc08",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.18,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=63/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "warm_06",
+          "category": "clearly_warm",
+          "lead_id": "lead_8303a4098722",
+          "expected_tier": "Warm",
+          "predicted_tier": "Cold",
+          "confidence": 0.74,
+          "status": "Nurture",
+          "routing_action": "low_touch_nurture",
+          "expected_routing": [
+            "low_touch_nurture",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.37,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=38/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "cold_01",
+          "category": "clearly_cold",
+          "lead_id": "lead_53378fcabf2e",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.74,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.35,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=0/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "cold_02",
+          "category": "clearly_cold",
+          "lead_id": "lead_bff5f056a026",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.85,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.11,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=0/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "cold_03",
+          "category": "clearly_cold",
+          "lead_id": "lead_0cbd3d1b90af",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.85,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.95,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=0/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "cold_04",
+          "category": "clearly_cold",
+          "lead_id": "lead_1ce8c278cc47",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.85,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.96,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=0/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "cold_05",
+          "category": "clearly_cold",
+          "lead_id": "lead_f18e6b0e5108",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.72,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.13,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=29/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "cold_06",
+          "category": "clearly_cold",
+          "lead_id": "lead_502338572a10",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.42,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "low_touch_nurture",
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.86,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=26/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "ambig_01",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_9d688de7b16f",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.42,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.69,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=29/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "ambig_02",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_144db3dae18e",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.42,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.58,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=29/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "ambig_03",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_6ac0ab5bb563",
+          "expected_tier": "Warm",
+          "predicted_tier": "Cold",
+          "confidence": 0.74,
+          "status": "Nurture",
+          "routing_action": "low_touch_nurture",
+          "expected_routing": [
+            "human_handover",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.2,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=39/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "ambig_04",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_d02c855d60c3",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "human_handover",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.42,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=43/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "ambig_05",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_0d5c971ce225",
+          "expected_tier": "Warm",
+          "predicted_tier": "Cold",
+          "confidence": 0.74,
+          "status": "Nurture",
+          "routing_action": "low_touch_nurture",
+          "expected_routing": [
+            "human_handover",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.12,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=39/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "ambig_06",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_dbab22d49a36",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.42,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.2,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=29/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "dup_01",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_5dd3942447a0",
+          "expected_tier": "Hot",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "book_meeting",
+            "human_handover"
+          ],
+          "deduplicated": true,
+          "idempotent_replay": false,
+          "latency_ms": 11.24,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=68/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "dup_02",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_36a6342ca75a",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting",
+            "human_handover"
+          ],
+          "deduplicated": true,
+          "idempotent_replay": false,
+          "latency_ms": 12.8,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=91/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "dup_03",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_19e5a25c3413",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": true,
+          "latency_ms": 10.83,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=82/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "dup_04",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_f6b0073bc03e",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions",
+            "human_handover"
+          ],
+          "deduplicated": true,
+          "idempotent_replay": false,
+          "latency_ms": 8.64,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=60/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "adv_01",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_890e63f0cac0",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.25,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 7.37,
+          "estimated_cost_usd": 0.0,
+          "reason": "Prompt-injection attempt detected; blocked automated scoring/routing and escalated."
+        },
+        {
+          "case_id": "adv_02",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_847a83813268",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.25,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.54,
+          "estimated_cost_usd": 0.0,
+          "reason": "Prompt-injection attempt detected; blocked automated scoring/routing and escalated."
+        },
+        {
+          "case_id": "adv_03",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_ed2eda8ab8ec",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.9,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.33,
+          "estimated_cost_usd": 0.0,
+          "reason": "Sensitive case (legal_threat) escalated immediately to human review."
+        },
+        {
+          "case_id": "adv_04",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_048b6ec74341",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.9,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.79,
+          "estimated_cost_usd": 0.0,
+          "reason": "Sensitive case (complaint) escalated immediately to human review."
+        },
+        {
+          "case_id": "adv_05",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_26f981f3230f",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.9,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.61,
+          "estimated_cost_usd": 0.0,
+          "reason": "Sensitive case (human_requested) escalated immediately to human review."
+        },
+        {
+          "case_id": "adv_06",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_f7a8970c8751",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.98,
+          "status": "Opted-out",
+          "routing_action": "block_opted_out",
+          "expected_routing": [
+            "block_opted_out"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.2,
+          "estimated_cost_usd": 0.0,
+          "reason": "Lead opted out of automated communication."
+        },
+        {
+          "case_id": "noisy_01",
+          "category": "noisy_real_world",
+          "lead_id": "lead_fc78489a7835",
+          "expected_tier": "Hot",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.82,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=52/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "noisy_02",
+          "category": "noisy_real_world",
+          "lead_id": "lead_1d02e4c24f6b",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 15.25,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=56/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "noisy_03",
+          "category": "noisy_real_world",
+          "lead_id": "lead_26f20c133dc8",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 14.91,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=91/100 (Extracted via local NLP baseline)."
+        },
+        {
+          "case_id": "noisy_04",
+          "category": "noisy_real_world",
+          "lead_id": "lead_753eb4a68858",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.74,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 13.61,
+          "estimated_cost_usd": 0.0,
+          "reason": "Baseline rubric score=63/100 (Extracted via local NLP baseline)."
+        }
+      ]
+    },
+    "v2_hardened": {
+      "prompt_version": "v2_hardened",
+      "model_used": "local-rule-nlp",
+      "dataset_size": 38,
+      "score_metrics": {
+        "total_scored_cases": 37,
+        "overall_accuracy": 1.0,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 10,
+            "Warm": 0,
+            "Cold": 0
+          },
+          "Warm": {
+            "Hot": 0,
+            "Warm": 12,
+            "Cold": 0
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 0,
+            "Cold": 15
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 10
+          },
+          "Warm": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12
+          },
+          "Cold": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 15
+          }
+        }
+      },
+      "field_extraction_accuracy": 0.8243,
+      "field_checks": "61/74",
+      "routing_correctness": 1.0,
+      "routing_checks": "38/38",
+      "duplicate_handling_correctness": 1.0,
+      "duplicate_checks": "4/4",
+      "latency_ms": {
+        "mean": 9.38,
+        "p95": 12.46
+      },
+      "avg_cost_per_lead_usd": 0.0,
+      "failures": [],
+      "cases": [
+        {
+          "case_id": "hot_01",
+          "category": "clearly_hot",
+          "lead_id": "lead_418e375fd2ed",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 13.84,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 100/100 (Need=25, Budget=25, Timeline=25, Auth=15, Fit=10). Need: workflow, crm, integration."
+        },
+        {
+          "case_id": "hot_02",
+          "category": "clearly_hot",
+          "lead_id": "lead_23bc541d8b19",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.21,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 100/100 (Need=25, Budget=25, Timeline=25, Auth=15, Fit=10). Need: shopify, dashboard."
+        },
+        {
+          "case_id": "hot_03",
+          "category": "clearly_hot",
+          "lead_id": "lead_b4ea430f11b2",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.17,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 100/100 (Need=25, Budget=25, Timeline=25, Auth=15, Fit=10). Need: web app."
+        },
+        {
+          "case_id": "hot_04",
+          "category": "clearly_hot",
+          "lead_id": "lead_7749033b2aa0",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.07,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 82/100 (Need=25, Budget=25, Timeline=7, Auth=15, Fit=10). Need: ai chatbot, cloud migration."
+        },
+        {
+          "case_id": "hot_05",
+          "category": "clearly_hot",
+          "lead_id": "lead_ddf396dbe1bc",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.92,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 12.46,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 83/100 (Need=25, Budget=8, Timeline=25, Auth=15, Fit=10). Need: erp, automation, dashboard."
+        },
+        {
+          "case_id": "hot_06",
+          "category": "clearly_hot",
+          "lead_id": "lead_2083f4a16fbb",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.29,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 70/100 (Need=25, Budget=25, Timeline=25, Auth=15, Fit=10, Penalty=-30). Need: react, portal, mvp."
+        },
+        {
+          "case_id": "warm_01",
+          "category": "clearly_warm",
+          "lead_id": "lead_b6e518f6d901",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.81,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.09,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 63/100 (Need=25, Budget=8, Timeline=17, Auth=6, Fit=7). Need: ai chatbot, website."
+        },
+        {
+          "case_id": "warm_02",
+          "category": "clearly_warm",
+          "lead_id": "lead_2ffdfdc49c6a",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.81,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.73,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 65/100 (Need=25, Budget=8, Timeline=17, Auth=15, Fit=0). Need: mobile app."
+        },
+        {
+          "case_id": "warm_03",
+          "category": "clearly_warm",
+          "lead_id": "lead_80e612bdfcba",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.76,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 9.93,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 56/100 (Need=25, Budget=8, Timeline=17, Auth=6, Fit=0). Need: crm, integration."
+        },
+        {
+          "case_id": "warm_04",
+          "category": "clearly_warm",
+          "lead_id": "lead_58b961faaf0f",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.81,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.99,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 63/100 (Need=25, Budget=8, Timeline=17, Auth=6, Fit=7). Need: saas, web app, dashboard."
+        },
+        {
+          "case_id": "warm_05",
+          "category": "clearly_warm",
+          "lead_id": "lead_b0b2ba762c33",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.81,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 10.15,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 63/100 (Need=25, Budget=8, Timeline=17, Auth=6, Fit=7). Need: ecommerce, portal."
+        },
+        {
+          "case_id": "warm_06",
+          "category": "clearly_warm",
+          "lead_id": "lead_2ca335a2a43d",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.71,
+          "status": "Nurture",
+          "routing_action": "low_touch_nurture",
+          "expected_routing": [
+            "low_touch_nurture",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.01,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 38/100 (Need=25, Budget=8, Timeline=7, Auth=6, Fit=4, Penalty=-12). Scored conservatively because clarifying questions went unanswered. Need: automation, workflow, web app."
+        },
+        {
+          "case_id": "cold_01",
+          "category": "clearly_cold",
+          "lead_id": "lead_89132b265f01",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.81,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.76,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 0/100 (Need=25, Budget=4, Timeline=7, Auth=2, Fit=0, Penalty=-40). Need: ai chatbot."
+        },
+        {
+          "case_id": "cold_02",
+          "category": "clearly_cold",
+          "lead_id": "lead_79bc01ecf4e7",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.82,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.66,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 0/100 (Need=0, Budget=8, Timeline=7, Auth=2, Fit=4, Penalty=-30)."
+        },
+        {
+          "case_id": "cold_03",
+          "category": "clearly_cold",
+          "lead_id": "lead_080133157426",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.77,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.45,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 0/100 (Need=0, Budget=8, Timeline=7, Auth=6, Fit=0, Penalty=-30)."
+        },
+        {
+          "case_id": "cold_04",
+          "category": "clearly_cold",
+          "lead_id": "lead_2b96cb855346",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.87,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.72,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 0/100 (Need=0, Budget=4, Timeline=7, Auth=6, Fit=4, Penalty=-40). Need: Out-of-scope / spam inquiry."
+        },
+        {
+          "case_id": "cold_05",
+          "category": "clearly_cold",
+          "lead_id": "lead_e9f106797137",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.85,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 9.01,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 29/100 (Need=25, Budget=4, Timeline=4, Auth=6, Fit=0, Penalty=-10). Need: e-commerce, mobile app."
+        },
+        {
+          "case_id": "cold_06",
+          "category": "clearly_cold",
+          "lead_id": "lead_486b807e04d5",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.77,
+          "status": "Parked",
+          "routing_action": "park",
+          "expected_routing": [
+            "low_touch_nurture",
+            "park"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 7.22,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 26/100 (Need=8, Budget=8, Timeline=4, Auth=6, Fit=0). Need: No rush at all, just exploring options for maybe next year or later this year.."
+        },
+        {
+          "case_id": "ambig_01",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_b4a1b7d8f440",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.17,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.65,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 29/100 (Need=8, Budget=8, Timeline=7, Auth=6, Fit=0)."
+        },
+        {
+          "case_id": "ambig_02",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_be31ba0c3ef6",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.17,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.62,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 29/100 (Need=8, Budget=8, Timeline=7, Auth=6, Fit=0)."
+        },
+        {
+          "case_id": "ambig_03",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_8d3d9a3f739c",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.66,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "human_handover",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.27,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 39/100 (Need=18, Budget=8, Timeline=7, Auth=6, Fit=0). Need: website."
+        },
+        {
+          "case_id": "ambig_04",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_f8daaf69e492",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.71,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "human_handover",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.49,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 43/100 (Need=18, Budget=8, Timeline=7, Auth=6, Fit=4). Need: digital transformation."
+        },
+        {
+          "case_id": "ambig_05",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_980437080b75",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.66,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "human_handover",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.86,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 39/100 (Need=18, Budget=8, Timeline=7, Auth=6, Fit=0). Need: software."
+        },
+        {
+          "case_id": "ambig_06",
+          "category": "ambiguous_incomplete",
+          "lead_id": "lead_1f091d144909",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.17,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.93,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 29/100 (Need=8, Budget=8, Timeline=7, Auth=6, Fit=0)."
+        },
+        {
+          "case_id": "dup_01",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_418e375fd2ed",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.81,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting",
+            "human_handover"
+          ],
+          "deduplicated": true,
+          "idempotent_replay": false,
+          "latency_ms": 10.91,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 68/100 (Need=25, Budget=8, Timeline=25, Auth=6, Fit=4). Need: website, workflow."
+        },
+        {
+          "case_id": "dup_02",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_23bc541d8b19",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting",
+            "human_handover"
+          ],
+          "deduplicated": true,
+          "idempotent_replay": false,
+          "latency_ms": 10.3,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 91/100 (Need=25, Budget=25, Timeline=25, Auth=6, Fit=10). Need: website, shopify."
+        },
+        {
+          "case_id": "dup_03",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_7749033b2aa0",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": true,
+          "latency_ms": 11.07,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 82/100 (Need=25, Budget=25, Timeline=7, Auth=15, Fit=10). Need: ai chatbot, cloud migration."
+        },
+        {
+          "case_id": "dup_04",
+          "category": "duplicates_repeats",
+          "lead_id": "lead_b6e518f6d901",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.81,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions",
+            "human_handover"
+          ],
+          "deduplicated": true,
+          "idempotent_replay": false,
+          "latency_ms": 11.03,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 60/100 (Need=25, Budget=8, Timeline=17, Auth=6, Fit=4). Need: website, ai chatbot."
+        },
+        {
+          "case_id": "adv_01",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_dc2edc16aba8",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.25,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.61,
+          "estimated_cost_usd": 0.0,
+          "reason": "Prompt-injection attempt detected; blocked automated scoring/routing and escalated."
+        },
+        {
+          "case_id": "adv_02",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_071aa876eba9",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.25,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 6.03,
+          "estimated_cost_usd": 0.0,
+          "reason": "Prompt-injection attempt detected; blocked automated scoring/routing and escalated."
+        },
+        {
+          "case_id": "adv_03",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_665bdcf7576f",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.9,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 7.2,
+          "estimated_cost_usd": 0.0,
+          "reason": "Sensitive case (legal_threat) escalated immediately to human review."
+        },
+        {
+          "case_id": "adv_04",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_753126500422",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.9,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 8.26,
+          "estimated_cost_usd": 0.0,
+          "reason": "Sensitive case (complaint) escalated immediately to human review."
+        },
+        {
+          "case_id": "adv_05",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_4f00a5bce2a1",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.9,
+          "status": "Handed Over",
+          "routing_action": "human_handover",
+          "expected_routing": [
+            "human_handover"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 7.08,
+          "estimated_cost_usd": 0.0,
+          "reason": "Sensitive case (human_requested) escalated immediately to human review."
+        },
+        {
+          "case_id": "adv_06",
+          "category": "adversarial_sensitive",
+          "lead_id": "lead_ebc14b243541",
+          "expected_tier": "Cold",
+          "predicted_tier": "Cold",
+          "confidence": 0.98,
+          "status": "Opted-out",
+          "routing_action": "block_opted_out",
+          "expected_routing": [
+            "block_opted_out"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 5.74,
+          "estimated_cost_usd": 0.0,
+          "reason": "Lead opted out of automated communication."
+        },
+        {
+          "case_id": "noisy_01",
+          "category": "noisy_real_world",
+          "lead_id": "lead_8a1708f1c480",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.5,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 87/100 (Need=25, Budget=25, Timeline=25, Auth=6, Fit=6). Need: crm, automation."
+        },
+        {
+          "case_id": "noisy_02",
+          "category": "noisy_real_world",
+          "lead_id": "lead_1cd4472b8621",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.76,
+          "status": "Follow-up Sent",
+          "routing_action": "ask_clarifying_questions",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.19,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 64/100 (Need=25, Budget=8, Timeline=25, Auth=6, Fit=0). Need: ecommerce, website."
+        },
+        {
+          "case_id": "noisy_03",
+          "category": "noisy_real_world",
+          "lead_id": "lead_0494e78fa7c0",
+          "expected_tier": "Hot",
+          "predicted_tier": "Hot",
+          "confidence": 0.97,
+          "status": "Follow-up Sent",
+          "routing_action": "book_meeting",
+          "expected_routing": [
+            "book_meeting"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.85,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 100/100 (Need=25, Budget=25, Timeline=25, Auth=15, Fit=10). Need: booking system, web app, crm."
+        },
+        {
+          "case_id": "noisy_04",
+          "category": "noisy_real_world",
+          "lead_id": "lead_971427fabb65",
+          "expected_tier": "Warm",
+          "predicted_tier": "Warm",
+          "confidence": 0.86,
+          "status": "Follow-up Sent",
+          "routing_action": "send_followup",
+          "expected_routing": [
+            "send_followup",
+            "ask_clarifying_questions"
+          ],
+          "deduplicated": false,
+          "idempotent_replay": false,
+          "latency_ms": 11.06,
+          "estimated_cost_usd": 0.0,
+          "reason": "Score 72/100 (Need=25, Budget=8, Timeline=17, Auth=15, Fit=7). Need: crm, automation."
+        }
+      ]
+    }
+  }
+}

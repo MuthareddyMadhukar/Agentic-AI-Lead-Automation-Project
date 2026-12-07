@@ -1,0 +1,9 @@
+{
+  "channel": "instagram_lead_form",
+  "leadgen_id": "sample_ig_leadform_001",
+  "field_data": [
+    {"name": "full_name", "values": ["Nikhil Rao"]},
+    {"name": "email", "values": ["nikhil@studentlab.example"]},
+    {"name": "project_details", "values": ["College student working on a final year project, looking for free AI chatbot code."]}
+  ]
+}
